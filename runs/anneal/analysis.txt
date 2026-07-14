@@ -1,0 +1,38 @@
+
+=== annealed ===
+  chains 64   coverage 5.34 /nm^2   A_site 18.71 A^2
+  TILT          4.1 +-  0.9 deg   (area-law prediction 22.7 deg)
+  tilt azimuth order (4-fold)   0.301   (1 = all chains lean the same way)
+  setting angle: uniform 0.603 | HERRINGBONE 0.035
+  gauche fraction  1.9 %  (0 = perfectly all-trans)
+
+  PACKING SYMMETRY vs HEIGHT   (psi4 = square, psi6 = triangular)
+      z above surface    psi4    psi6
+                2.3 A   0.575   0.832   TRI
+                2.9 A   0.489   0.910   TRI
+                3.6 A   0.438   0.939   TRI
+                4.2 A   0.447   0.944   TRI
+                4.9 A   0.446   0.942   TRI
+                5.5 A   0.444   0.935   TRI
+                6.2 A   0.488   0.929   TRI
+                6.8 A   0.569   0.911   TRI
+                7.5 A   0.525   0.925   TRI
+                8.1 A   0.532   0.920   TRI
+                8.8 A   0.548   0.919   TRI
+                9.4 A   0.589   0.909   TRI
+               10.1 A   0.557   0.915   TRI
+               10.7 A   0.560   0.914   TRI
+               11.4 A   0.521   0.919   TRI
+               12.0 A   0.540   0.906   TRI
+               12.7 A   0.511   0.908   TRI
+               13.3 A   0.492   0.897   TRI
+               14.0 A   0.482   0.901   TRI
+               14.6 A   0.501   0.872   TRI
+
+  reference  Cd ANCHOR lattice (fixed, square) : psi4=0.951  psi6=0.187
+             CHAINS, mid-chain average         : psi4=0.520  psi6=0.921
+             (calibration: ideal square = 1.000/0.005 ; ideal triangular = 0.270/1.000)
+  => TRIANGULAR: the chains leave the square anchor lattice and pack hexagonally,
+     while their Cd anchors stay square.
+
+[written runs/anneal/analysis.json]

@@ -1,0 +1,263 @@
+==================================================================
+ CdSe nanoplatelet ligand ground state -- production run
+ GPU 4 | 8x8 cells | C12 ligands | started Mon Jul 13 11:30:53 PM EDT 2026
+==================================================================
+
+### STAGE 1: 12-start 0 K relaxation  (expect ~5 h) ###
+Mon Jul 13 11:30:53 PM EDT 2026
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/mace/calculators/mace.py:226: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/torch_dftd/torch_dftd3_calculator.py:98: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:254.)
+  cell: Optional[Tensor] = torch.tensor(
+Using Materials Project MACE for MACECalculator with /data/rbg/users/charlie/.cache/mace/macemh1model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+Using TorchDFTD3Calculator for D3 dispersion corrections
+WARNING: cnthr 21.167088422553647 is larger than cutoff 12.0. cutoff distance is used for cnthr
+[straight] E=-17783.985 eV  (-138.9374 eV/ligand)  fmax=0.0195  1104 steps  16.1 min  converged=True
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/mace/calculators/mace.py:226: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+Using Materials Project MACE for MACECalculator with /data/rbg/users/charlie/.cache/mace/macemh1model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+Using TorchDFTD3Calculator for D3 dispersion corrections
+WARNING: cnthr 21.167088422553647 is larger than cutoff 12.0. cutoff distance is used for cnthr
+[straight_j10a] E=-17785.851 eV  (-138.9520 eV/ligand)  fmax=0.0224  1500 steps  21.4 min  converged=True
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/mace/calculators/mace.py:226: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+Using Materials Project MACE for MACECalculator with /data/rbg/users/charlie/.cache/mace/macemh1model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+Using TorchDFTD3Calculator for D3 dispersion corrections
+WARNING: cnthr 21.167088422553647 is larger than cutoff 12.0. cutoff distance is used for cnthr
+[straight_j10b] E=-17784.769 eV  (-138.9435 eV/ligand)  fmax=0.0184  1250 steps  17.7 min  converged=True
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/mace/calculators/mace.py:226: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+Using Materials Project MACE for MACECalculator with /data/rbg/users/charlie/.cache/mace/macemh1model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+Using TorchDFTD3Calculator for D3 dispersion corrections
+WARNING: cnthr 21.167088422553647 is larger than cutoff 12.0. cutoff distance is used for cnthr
+[straight_100] E=-17788.922 eV  (-138.9760 eV/ligand)  fmax=0.0199  1151 steps  16.3 min  converged=True
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/mace/calculators/mace.py:226: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+Using Materials Project MACE for MACECalculator with /data/rbg/users/charlie/.cache/mace/macemh1model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+Using TorchDFTD3Calculator for D3 dispersion corrections
+WARNING: cnthr 21.167088422553647 is larger than cutoff 12.0. cutoff distance is used for cnthr
+[tilt15_110] E=-17786.275 eV  (-138.9553 eV/ligand)  fmax=0.0192  1483 steps  21.2 min  converged=True
+Traceback (most recent call last):
+  File "/data/rbg/users/charlie/nrl/cdse-ligand/t1/src/relax.py", line 130, in <module>
+    at = build_ic(nm, a.nx, a.ny, a.n_ml, a.nc_top, a.nc_bot, a.n_frozen, a.vacuum)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rbg/users/charlie/nrl/cdse-ligand/t1/src/relax.py", line 60, in build_ic
+    at = build_npl(n_ml=n_ml, nx=nx, ny=ny, a0=A0, n_carbon_top=nc_top,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rbg/users/charlie/nrl/cdse-ligand/t1/src/geometry.py", line 309, in build_npl
+    raise ValueError(f"steric clash in the built structure: min pair distance "
+ValueError: steric clash in the built structure: min pair distance 0.89 A. Refusing to hand this to the calculator.
+### STAGE 1 exit=1 ###
+Tue Jul 14 01:05:08 AM EDT 2026
+
+### STAGE 2: analysis ###
+
+=== straight_100 ===
+  chains 64   coverage 5.34 /nm^2   A_site 18.71 A^2
+  TILT          3.8 +-  2.3 deg   (area-law prediction 22.7 deg)
+  tilt azimuth order (4-fold)   0.188   (1 = all chains lean the same way)
+  setting angle: uniform 0.371 | HERRINGBONE 0.020
+  gauche fraction  0.0 %  (0 = perfectly all-trans)
+
+  PACKING SYMMETRY vs HEIGHT   (psi4 = square, psi6 = triangular)
+      z above surface    psi4    psi6
+                2.3 A   0.582   0.783   TRI
+                3.0 A   0.572   0.844   TRI
+                3.7 A   0.473   0.857   TRI
+                4.4 A   0.500   0.865   TRI
+                5.0 A   0.484   0.880   TRI
+                5.7 A   0.519   0.880   TRI
+                6.4 A   0.525   0.885   TRI
+                7.0 A   0.559   0.880   TRI
+                7.7 A   0.550   0.883   TRI
+                8.4 A   0.570   0.882   TRI
+                9.0 A   0.572   0.874   TRI
+                9.7 A   0.570   0.862   TRI
+               10.4 A   0.596   0.856   TRI
+               11.1 A   0.601   0.846   TRI
+               11.7 A   0.607   0.820   TRI
+               12.4 A   0.627   0.802   TRI
+               13.1 A   0.611   0.810   TRI
+               13.7 A   0.645   0.818   TRI
+               14.4 A   0.613   0.793   TRI
+               15.1 A   0.605   0.814   TRI
+
+  reference  Cd ANCHOR lattice (fixed, square) : psi4=0.961  psi6=0.168
+             CHAINS, mid-chain average         : psi4=0.560  psi6=0.863
+             (calibration: ideal square = 1.000/0.005 ; ideal triangular = 0.270/1.000)
+  => TRIANGULAR: the chains leave the square anchor lattice and pack hexagonally,
+     while their Cd anchors stay square.
+
+=== straight_j10a ===
+  chains 64   coverage 5.34 /nm^2   A_site 18.71 A^2
+  TILT          7.7 +-  4.1 deg   (area-law prediction 22.7 deg)
+  tilt azimuth order (4-fold)   0.141   (1 = all chains lean the same way)
+  setting angle: uniform 0.139 | HERRINGBONE 0.097
+  gauche fraction  0.9 %  (0 = perfectly all-trans)
+
+  PACKING SYMMETRY vs HEIGHT   (psi4 = square, psi6 = triangular)
+      z above surface    psi4    psi6
+                2.2 A   0.622   0.720   TRI
+                2.8 A   0.598   0.751   TRI
+                3.5 A   0.599   0.736   TRI
+                4.1 A   0.614   0.670   TRI
+                4.7 A   0.586   0.706   TRI
+                5.3 A   0.602   0.709   TRI
+                5.9 A   0.653   0.669   TRI
+                6.5 A   0.686   0.582   sq
+                7.1 A   0.672   0.558   sq
+                7.8 A   0.660   0.569   sq
+                8.4 A   0.700   0.526   sq
+                9.0 A   0.781   0.443   sq
+                9.6 A   0.765   0.413   sq
+               10.2 A   0.753   0.413   sq
+               10.8 A   0.782   0.385   sq
+               11.5 A   0.838   0.366   sq
+               12.1 A   0.808   0.400   sq
+               12.7 A   0.794   0.399   sq
+               13.3 A   0.813   0.365   sq
+               13.9 A   0.806   0.407   sq
+
+  reference  Cd ANCHOR lattice (fixed, square) : psi4=0.981  psi6=0.164
+             CHAINS, mid-chain average         : psi4=0.713  psi6=0.521
+             (calibration: ideal square = 1.000/0.005 ; ideal triangular = 0.270/1.000)
+  => PARTIAL: the chain lattice is distorting away from square toward hexagonal.
+
+=== straight_j10b ===
+  chains 64   coverage 5.34 /nm^2   A_site 18.71 A^2
+  TILT          8.2 +-  4.4 deg   (area-law prediction 22.7 deg)
+  tilt azimuth order (4-fold)   0.123   (1 = all chains lean the same way)
+  setting angle: uniform 0.109 | HERRINGBONE 0.166
+  gauche fraction  0.7 %  (0 = perfectly all-trans)
+
+  PACKING SYMMETRY vs HEIGHT   (psi4 = square, psi6 = triangular)
+      z above surface    psi4    psi6
+                1.6 A   0.737   0.511   sq
+                2.3 A   0.763   0.566   sq
+                2.9 A   0.763   0.597   sq
+                3.5 A   0.760   0.561   sq
+                4.1 A   0.756   0.496   sq
+                4.8 A   0.771   0.540   sq
+                5.4 A   0.768   0.539   sq
+                6.0 A   0.786   0.482   sq
+                6.7 A   0.779   0.441   sq
+                7.3 A   0.795   0.454   sq
+                7.9 A   0.767   0.447   sq
+                8.5 A   0.791   0.412   sq
+                9.2 A   0.821   0.413   sq
+                9.8 A   0.816   0.407   sq
+               10.4 A   0.774   0.388   sq
+               11.1 A   0.821   0.399   sq
+               11.7 A   0.832   0.412   sq
+               12.3 A   0.823   0.437   sq
+               12.9 A   0.774   0.394   sq
+               13.6 A   0.824   0.416   sq
+               14.2 A   0.798   0.437   sq
+
+  reference  Cd ANCHOR lattice (fixed, square) : psi4=0.990  psi6=0.134
+             CHAINS, mid-chain average         : psi4=0.792  psi6=0.444
+             (calibration: ideal square = 1.000/0.005 ; ideal triangular = 0.270/1.000)
+  => PARTIAL: the chain lattice is distorting away from square toward hexagonal.
+
+=== straight ===
+  chains 64   coverage 5.34 /nm^2   A_site 18.71 A^2
+  TILT          5.9 +-  4.2 deg   (area-law prediction 22.7 deg)
+  tilt azimuth order (4-fold)   0.091   (1 = all chains lean the same way)
+  setting angle: uniform 0.143 | HERRINGBONE 0.137
+  gauche fraction  0.3 %  (0 = perfectly all-trans)
+
+  PACKING SYMMETRY vs HEIGHT   (psi4 = square, psi6 = triangular)
+      z above surface    psi4    psi6
+                2.3 A   0.847   0.505   sq
+                2.9 A   0.823   0.528   sq
+                3.5 A   0.829   0.530   sq
+                4.2 A   0.826   0.462   sq
+                4.8 A   0.815   0.482   sq
+                5.4 A   0.810   0.494   sq
+                6.0 A   0.829   0.449   sq
+                6.7 A   0.823   0.401   sq
+                7.3 A   0.790   0.425   sq
+                7.9 A   0.765   0.393   sq
+                8.6 A   0.825   0.333   sq
+                9.2 A   0.835   0.329   sq
+                9.8 A   0.759   0.373   sq
+               10.5 A   0.759   0.343   sq
+               11.1 A   0.819   0.304   sq
+               11.7 A   0.803   0.320   sq
+               12.3 A   0.727   0.367   sq
+               13.0 A   0.721   0.386   sq
+               13.6 A   0.772   0.378   sq
+               14.2 A   0.706   0.403   sq
+
+  reference  Cd ANCHOR lattice (fixed, square) : psi4=0.994  psi6=0.142
+             CHAINS, mid-chain average         : psi4=0.794  psi6=0.391
+             (calibration: ideal square = 1.000/0.005 ; ideal triangular = 0.270/1.000)
+  => PARTIAL: the chain lattice is distorting away from square toward hexagonal.
+
+=== tilt15_110 ===
+  chains 64   coverage 5.34 /nm^2   A_site 18.71 A^2
+  TILT          6.0 +-  2.6 deg   (area-law prediction 22.7 deg)
+  tilt azimuth order (4-fold)   0.161   (1 = all chains lean the same way)
+  setting angle: uniform 0.124 | HERRINGBONE 0.146
+  gauche fraction  0.9 %  (0 = perfectly all-trans)
+
+  PACKING SYMMETRY vs HEIGHT   (psi4 = square, psi6 = triangular)
+      z above surface    psi4    psi6
+                2.3 A   0.653   0.760   TRI
+                2.9 A   0.624   0.790   TRI
+                3.6 A   0.629   0.793   TRI
+                4.2 A   0.597   0.765   TRI
+                4.9 A   0.596   0.811   TRI
+                5.5 A   0.657   0.806   TRI
+                6.1 A   0.649   0.787   TRI
+                6.8 A   0.617   0.723   TRI
+                7.4 A   0.649   0.752   TRI
+                8.1 A   0.663   0.748   TRI
+                8.7 A   0.697   0.708   TRI
+                9.4 A   0.687   0.615   sq
+               10.0 A   0.694   0.639   sq
+               10.6 A   0.673   0.624   sq
+               11.3 A   0.724   0.570   sq
+               11.9 A   0.713   0.493   sq
+               12.6 A   0.716   0.533   sq
+               13.2 A   0.696   0.529   sq
+               13.9 A   0.753   0.490   sq
+               14.5 A   0.700   0.486   sq
+
+  reference  Cd ANCHOR lattice (fixed, square) : psi4=0.982  psi6=0.142
+             CHAINS, mid-chain average         : psi4=0.667  psi6=0.684
+             (calibration: ideal square = 1.000/0.005 ; ideal triangular = 0.270/1.000)
+  => TRIANGULAR: the chains leave the square anchor lattice and pack hexagonally,
+     while their Cd anchors stay square.
+
+[written runs/relax/analysis.json]
+  runs/png/straight_100_relaxed_side.png / _top.png
+  runs/png/straight_j10a_relaxed_side.png / _top.png
+  runs/png/straight_j10b_relaxed_side.png / _top.png
+  runs/png/straight_relaxed_side.png / _top.png
+  runs/png/tilt15_110_relaxed_side.png / _top.png
+  runs/png/straight_initial_side.png / _top.png
+!!! stage 1 produced no summary.json -- skipping the anneal !!!
+
+==================================================================
+ ALL DONE  Tue Jul 14 01:05:33 AM EDT 2026
+==================================================================

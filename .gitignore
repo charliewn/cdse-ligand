@@ -1,0 +1,23 @@
+# ---- the conda environment: 4.5 GB, absolute paths, rebuild from requirements.txt ----
+env/
+__pycache__/
+*.pyc
+
+# ---- large raw MD/optimiser binaries: regenerable, keep them out of history ----
+# The scientific OUTPUT (the relaxed .xyz, the .json, the analysis, the PNGs) IS tracked --
+# only the multi-GB intermediate trajectories are ignored.
+runs/**/*.traj
+runs/**/restart.xyz
+runs/**/restart.json
+runs/anneal/anneal.xyz
+runs/anneal/quenched_md.xyz
+
+# ---- the big OVITO movies (8 MB each x13); regenerable with src/export.py ----
+# The small, high-value exports (VESTA cifs, the lattice point clouds, all_conditions) ARE tracked.
+export/traj/
+
+# ---- scratch ----
+*.tmp
+logs/*.out
+slurm-*.out
+.ipynb_checkpoints/
