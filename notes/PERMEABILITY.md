@@ -134,3 +134,72 @@ coverage/chain-length sweep below will confirm whether the steric picture is tru
 - chain length C8, C16 (thickness dependence)
 - T = 400 K (nearer experimental exchange conditions)
 - a Cd probe (compare the leaving cation) and multiple lateral seeds (path-dependence)
+
+---
+
+# VALIDATION (2026-07-15): is the result real or an artifact?
+
+Three independent checks after the PMF, prompted by "are we sure this is reasonable?".
+
+## Check 1 -- Pb-probe interactions are physical (src/check_pb_probe.py, done)
+- **Pb...CH4 vdW**: well -1.36 kcal/mol at **3.0 A** (a vdW distance, NOT a 2.2 A covalent
+  Pb-C bond), ~77% of it from D3. Summed over the ~6-9 CH2 contacts a Pb has in the shell,
+  this reproduces the -4 to -5 kcal/mol funnel. So the funnel is REAL dispersion, not MACE
+  inventing chemistry.
+- **Pb-Se dimer**: bonds at **2.40 A** -- exactly the experimental gas-phase PbSe molecule
+  bond length -- with 3.7 eV vs the experimental ~3.1 eV D0 (~20% overbound). The surface
+  well is a believable fraction of a real Pb-Se bond.
+  => Neither piece the result rests on is a MACE artifact.
+
+## Check 2 -- literature: the qualitative picture is the textbook one
+The finding is the MEMBRANE-PERMEATION paradigm (Overton / solubility-diffusion):
+- a NONPOLAR solute partitions favorably into a dense alkane phase with NO steric barrier
+  (O2 has a free-energy MINIMUM at the bilayer centre; ethane water->membrane dG ~ -2.8
+  kcal/mol) -- Marrink & Berendsen JPC 1994/96; Dzikovski Biophys.J. 2003; Awoonor-Williams
+  & Rowley BBA 2016.
+- an ION faces a large barrier that is ELECTROSTATIC/Born desolvation, ~22-40 kcal/mol
+  (Na+ ~22, OH- ~39 across a bilayer) -- Tepper & Voth JPCB 2006; Herrera JACS 2008.
+- SAM electrochemistry: alkanethiol SAMs block ions/redox by electron-tunnelling +
+  low-dielectric exclusion + pinhole defects, NOT by a steric sieve -- Porter JACS 1987.
+- cation-exchange kinetics: NO paper attributes the rate to Pb transport through the alkane
+  TAILS; the ligand's role is CHEMICAL, at the head-group/solution (selective cation
+  solvation, Lewis-base matching, cation binding/release), and the rate-limiting step is
+  usually solid-state interstitial diffusion / kick-out -- De Trizio & Manna Chem.Rev. 2016;
+  Fan Nat.Commun. 2016; Luther JACS 2009.
+  => "neutral solute funnels in freely; the real barrier for a charge is electrostatic; the
+     tails are not the transport bottleneck" is independently corroborated.
+
+## Check 3 -- seeding/hysteresis (queued, GPU-limited)
+Re-run z=8,10,12 from an INDEPENDENT seed (fresh shell + Pb dropped in cold, 8 ps equil so
+the chains must close/reopen) and compare <Fz> to the 0K-seeded windows. Auto-runs when a
+GPU frees (box was saturated). [pending]
+
+## TWO CORRECTIONS THIS FORCED
+
+**(A) The DEPTH (-4 to -5 kcal/mol) is probably ~2x too deep -- D3 overbinds polarizable
+heavy atoms.** The magnitude is a NET free energy (the PMF includes the cavity/packing
+penalty). Calibration by polarizability: Xe (alpha=27 a.u.) has a net alkane solvation dG of
+only ~ -1 to -1.5 kcal/mol despite a several-kcal/mol raw pair attraction; Pb (alpha=47) is
+~1.7x more polarizable, so ~ -2 to -2.6 kcal/mol NET is expected -- about HALF what we got.
+D3 is known to overbind heavy, low-coordination, polarizable atoms (too-large C6, CN
+interpolation artifacts). So treat the funnel depth as an UPPER bound; a CCSD(T)/MBD
+benchmark of Pb...alkane is needed to pin it. IMPORTANTLY: halving the funnel still leaves it
+attractive with no barrier, so the QUALITATIVE conclusion is robust; only the number moves.
+
+**(B) The neutral-Pb PMF cannot PROVE the "shell is not the bottleneck" claim -- it is
+CONSISTENT with it, for reasons documented elsewhere.** We modeled Pb(0); the exchanging
+species is Pb2+, ~100x less polarizable, dominated by electrostatics/coordination not
+dispersion. A neutral-atom PMF is silent on the electrostatic barrier that actually governs
+the process. So the honest statement is: "the alkane TAILS present no steric/vdW barrier to a
+neutral Pb (robust); the real rate-limiting barrier is electrostatic desolvation + head-group
+chemistry + solid-state diffusion, which this calculation does not capture and the
+cation-exchange literature locates elsewhere."
+
+## Net verdict
+Not an artifact. Qualitatively correct and literature-consistent. But (A) the depth is likely
+overbound ~2x -- report the funnel as "shallow, a few kcal/mol", not -4 to -5, pending a
+dispersion benchmark; and (B) frame it as "the tails are not a steric gate", NOT as a claim
+about the real (charged) exchange barrier. The redirect for next steps: the action is at the
+HEAD-GROUP and in SOLUTION (charged Pb2+, desolvation, cation binding) and in SOLID-STATE
+diffusion -- exactly Track B of notes/ROADMAP.md, and it needs charged-DFT, not more
+neutral-tail PMFs.
