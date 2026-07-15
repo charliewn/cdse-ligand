@@ -1,0 +1,4 @@
+21 windows, 21 to run, on GPUs ['2', '3', '4']
+  launch z0=+19.0 on GPU 2 (pid 1842291)
+  launch z0=+18.0 on GPU 3 (pid 1842292)
+  launch z0=+17.0 on GPU 4 (pid 1842293)

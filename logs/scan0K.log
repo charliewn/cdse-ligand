@@ -1,0 +1,44 @@
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/mace/calculators/mace.py:226: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+/data/rbg/users/charlie/nrl/cdse-ligand/t1/env/lib/python3.11/site-packages/torch_dftd/torch_dftd3_calculator.py:98: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:254.)
+  cell: Optional[Tensor] = torch.tensor(
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+Using TorchDFTD3Calculator for D3 dispersion corrections
+WARNING: cnthr 21.167088422553647 is larger than cutoff 12.0. cutoff distance is used for cnthr
+  shell relaxed: tails reach +16.9 A; probe starts at +23 A (E_shell=-10004.88, E_Pb_isolated=-1.037)
+  z=  23.0 A  W=  -0.008 eV  dPbC=7.40 dPbSe=24.62 coord=0  xy_drift=(+0.0,+0.0)
+  z=  22.0 A  W=  -0.016 eV  dPbC=6.43 dPbSe=23.62 coord=0  xy_drift=(+0.0,+0.0)
+  z=  21.0 A  W=  -0.052 eV  dPbC=5.48 dPbSe=22.62 coord=0  xy_drift=(+0.0,+0.0)
+  z=  20.0 A  W=  -0.123 eV  dPbC=4.54 dPbSe=21.63 coord=0  xy_drift=(-0.0,+0.0)
+  z=  19.0 A  W=  -0.232 eV  dPbC=3.66 dPbSe=20.63 coord=3  xy_drift=(-0.0,+0.0)
+  z=  18.0 A  W=  -0.265 eV  dPbC=2.91 dPbSe=19.64 coord=5  xy_drift=(-0.1,+0.0)
+  z=  17.0 A  W=  -0.314 eV  dPbC=2.93 dPbSe=18.67 coord=11  xy_drift=(-0.7,-0.2)
+  z=  16.0 A  W=  -0.361 eV  dPbC=2.95 dPbSe=17.68 coord=12  xy_drift=(-0.5,-0.1)
+  z=  15.0 A  W=  -0.380 eV  dPbC=3.02 dPbSe=16.66 coord=15  xy_drift=(-0.4,+0.1)
+  z=  14.0 A  W=  -0.473 eV  dPbC=2.88 dPbSe=15.66 coord=16  xy_drift=(-0.4,+0.1)
+  z=  13.0 A  W=  -0.457 eV  dPbC=2.91 dPbSe=14.67 coord=15  xy_drift=(-0.4,+0.2)
+  z=  12.0 A  W=  -0.444 eV  dPbC=2.96 dPbSe=13.67 coord=17  xy_drift=(-0.4,+0.3)
+  z=  11.0 A  W=  -0.457 eV  dPbC=2.88 dPbSe=12.68 coord=16  xy_drift=(-0.5,+0.3)
+  z=  10.0 A  W=  -0.400 eV  dPbC=2.95 dPbSe=11.68 coord=16  xy_drift=(-0.5,+0.4)
+  z=   9.0 A  W=  -0.396 eV  dPbC=2.90 dPbSe=10.67 coord=18  xy_drift=(-0.5,+0.4)
+  z=   8.0 A  W=  -0.408 eV  dPbC=2.87 dPbSe=9.70 coord=14  xy_drift=(-0.5,+0.3)
+  z=   7.0 A  W=  -0.366 eV  dPbC=3.00 dPbSe=8.69 coord=16  xy_drift=(-0.5,+0.4)
+  z=   6.0 A  W=  -0.437 eV  dPbC=2.91 dPbSe=7.77 coord=15  xy_drift=(-0.5,+0.2)
+  z=   5.0 A  W=  -0.818 eV  dPbC=2.96 dPbSe=6.89 coord=14  xy_drift=(-0.7,+0.0)
+  z=   4.0 A  W=  -1.658 eV  dPbC=2.97 dPbSe=5.63 coord=14  xy_drift=(-0.5,-1.2)
+  z=   3.0 A  W=  -1.904 eV  dPbC=3.13 dPbSe=4.59 coord=15  xy_drift=(+0.0,-1.2)
+  z=   2.0 A  W=  -1.908 eV  dPbC=3.12 dPbSe=3.53 coord=10  xy_drift=(+0.3,-1.3)
+  z=   1.0 A  W=  -2.179 eV  dPbC=3.22 dPbSe=2.98 coord=10  xy_drift=(+0.8,-1.5)
+  z=   0.0 A  W=  -2.072 eV  dPbC=3.27 dPbSe=2.97 coord=7  xy_drift=(+1.4,-0.9)
+  z=  -1.0 A  W=  -1.877 eV  dPbC=3.30 dPbSe=2.99 coord=10  xy_drift=(+1.8,+0.0)
+  [reference check: W at the top window = -0.008 eV (should be near 0 if the probe starts clear of the shell)]
+
+  BARRIER (0 K, enthalpic) = -0.008 eV = -0.2 kcal/mol
+  SURFACE WELL depth       = -2.179 eV = -50.3 kcal/mol
+  [21.5 min, written runs/permeate/scan0K_Pb_nx6.json]
