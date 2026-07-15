@@ -16,4 +16,4 @@ WARNING:root:Default dtype float32 does not match model dtype float64, convertin
 Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
 Using TorchDFTD3Calculator for D3 dispersion corrections
 WARNING: cnthr 21.167088422553647 is larger than cutoff 12.0. cutoff distance is used for cnthr
-[win_+10.0] z0=+10.0  <Fz>=-0.1759±0.0266 eV/A  n=80  xy_drift=1.0 A
+[win_+10.0] z0=+10.0  <Fz>=+0.0145±0.0088 eV/A  n=1200  xy_drift=1.7 A

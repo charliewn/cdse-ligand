@@ -66,3 +66,71 @@ spacing) and is ~2x cheaper than 8x8. Stage 1 scoping can even use 6x6; Stage 2 
 
 Prototype tiny, then run. Stage 2 spreads windows over a FEW free GPUs (leave others for the
 team). Never grab a GPU that already has memory in use.
+
+---
+
+# RESULTS (2026-07-15): neutral-Pb permeability PMF, C12 shell, 300 K
+
+Method: constrained-MD mean-force thermodynamic integration, 21 windows (z = -1..19 A,
+1 A spacing), each 3 ps equil + 12 ps production at 300 K, HMR/2 fs, seeded from the 0 K
+adiabatic-scan frames. Ran 3 windows-at-a-time across GPUs 2/3/4 (~4 h wall). Per-window
+mean forces well converged (block stderr <= 0.01 eV/A in the chain region).
+
+![PMF](../runs/permeate/PMF_result.png)
+
+## The finding: the shell is an attractive FUNNEL, not a gate
+
+W(z), referenced to the solvent side (W -> 0 at z >= 17 A):
+
+| region | z (A) | W (kcal/mol) |
+|---|---|---|
+| solvent side | 17-19 | 0 (reference) |
+| upper chains | 13-16 | -1 -> -5 (attractive funnel) |
+| mid chains | 7-12 | ~ -4 to -5 (broad shallow plateau) |
+| approach | 4-6 | -5 -> -13 |
+| **surface well** | **2** | **-23 +- 2** |
+| hard surface | 0..-1 | rises (Pauli repulsion with the surface) |
+
+**There is NO free-energy barrier above the solvent baseline.** The profile is downhill
+(monotonically attractive, apart from a ~1 kcal/mol undulation near z=10-12 that is within
+the error bars) all the way from the solvent side to a deep surface well at z=2 A, -23 kcal/mol.
+A neutral Pb is pulled INTO the shell and binds at the surface; the chains do not block it.
+
+## What this MEANS -- it reframes the exchange barrier
+
+The result says the STERIC passage through the "wavy ligands" is not the bottleneck. A
+Pb-sized neutral object slips through the chain mesh with no barrier, helped by van der Waals
+attraction to the hydrocarbons (the same reason noble gases dissolve in alkanes), and binds
+strongly at the Cd/Se surface.
+
+So the real barrier to Pb ENTRY must live in the physics this neutral-probe calculation
+cannot represent (see notes/ROADMAP.md, bottleneck 2):
+  - **desolvation / charge**: a real Pb2+ must shed its solvation shell and counterions to
+    cross the apolar, low-dielectric alkane region. That electrostatic penalty -- NOT the
+    steric squeeze -- is the likely rate-limiting cost, and it needs charged-DFT.
+
+This is a useful, testable reframing for the experimentalists: tuning the ligand PACKING
+(chain length, coverage) changes the steric picture, which we now know is NOT the gate; the
+knob that should matter is the DIELECTRIC / solvation environment the ion crosses. The
+coverage/chain-length sweep below will confirm whether the steric picture is truly flat.
+
+## Caveats (do not overclaim)
+1. **Neutral probe.** This is steric+vdW only. The electrostatic/desolvation barrier -- the
+   part that likely dominates for a real Pb2+ -- is absent by construction. This is the
+   single biggest caveat and the reason the next real step is charged-DFT, not more MD.
+2. **Accumulated integration error ~+-2 kcal/mol.** A shallow (1-2 kcal/mol) steric barrier
+   could hide within it. The qualitative picture (funnel + deep well, no large barrier) is
+   robust; a precise small-barrier number is not.
+3. **Well depth is method-sensitive**: 0 K adiabatic scan gave -50 kcal/mol (fully bonded),
+   finite-T mean force gives -23 (thermal average). Report it as "deep, tens of kcal/mol",
+   not a precise value.
+4. **Single lateral path**: the Pb is free in x,y and follows the easiest channel (seeded
+   from the 0 K path). This is the minimum-resistance route (appropriate for permeability)
+   but path-dependence is untested -- multiple lateral starts would check it.
+5. One chain length (C12), one coverage (1.0/Cd), one T (300 K). The sweep is next.
+
+## Next (the knob sweep -- the actual science)
+- coverage 0.9, 0.75 (does a vacancy open an even easier / a qualitatively different path?)
+- chain length C8, C16 (thickness dependence)
+- T = 400 K (nearer experimental exchange conditions)
+- a Cd probe (compare the leaving cation) and multiple lateral seeds (path-dependence)

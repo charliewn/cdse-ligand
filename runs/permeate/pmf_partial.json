@@ -1,0 +1,9 @@
+{
+  "n_windows": 5,
+  "barrier_eV": 0.0,
+  "barrier_kcal": 0.0,
+  "barrier_z": 19.0,
+  "well_eV": -0.1642039082820217,
+  "well_kcal": -3.7867063288917024,
+  "well_z": 14.0
+}
