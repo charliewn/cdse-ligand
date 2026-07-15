@@ -1,0 +1,6 @@
+MACE-MH-1[omat_pbe]+D3 gate check on the Pb half of the problem (2026-07-14)
+  rock-salt PbSe a0 = 6.1465 A   (exp 6.124, err +0.37%)
+  E(rocksalt) = -4.4385 eV/atom ; E(zincblende) = -4.1935 eV/atom
+  -> correctly prefers rock-salt by 245 meV/atom
+Conclusion: the product phase is structurally sound in MH-1. Pb-Se bonds at
+stretched/transition geometries and the CdSe/PbSe interface remain UNTESTED.
