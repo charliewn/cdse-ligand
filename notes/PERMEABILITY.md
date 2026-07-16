@@ -243,3 +243,53 @@ METHODOLOGICAL LESSON: a single-seed 1D mean-force PMF in this dense, glassy cha
 under-converged because the lateral channel is a slow hidden coordinate. Any future
 quantitative PMF here needs multi-seed averaging (several independent lateral starts per
 window) and/or explicit lateral/replica sampling, with much longer runs.
+
+---
+
+# CLOSING SYNTHESIS (2026-07-15): what Track A established, and the fork
+
+## What we now know (robust)
+1. The neutral-Pb PMF and its validation together establish, robustly, that **the dense
+   alkane tails are NOT a significant steric gate** to a Pb-sized neutral object. Two
+   independent seeds agree in direction (attractive to flat, never repulsive); the
+   membrane-permeation literature predicts exactly this for a nonpolar solute; the Pb-alkane
+   and Pb-Se interactions are physical (not MACE artifacts).
+2. The QUANTITATIVE PMF is under-converged (channel-trapped) -- do not quote a well depth or
+   a small barrier as a number.
+
+## What actually gates Pb entry (the Born estimate, src/born_estimate.py)
+The real species is Pb2+, and its barrier is ELECTROSTATIC desolvation, which a neutral
+short-ranged MLIP cannot see. Calibrating the Born model against the known Na+/bilayer MD
+barrier (~22 kcal/mol, bare Born overestimates ~3.6x):
+
+  Pb2+ desolvation into the alkane shell   ~ 77 kcal/mol (calibrated; ~276 bare)
+  neutral-Pb steric/vdW barrier (our PMF)  ~ 0-3 kcal/mol
+
+The electrostatic barrier is ~25x larger -- one to two orders of magnitude. Even after every
+caveat (partial ligand retention en route, finite shell, image-charge relief), it is tens of
+kcal/mol and dominates. This is corroborated by the cation-exchange literature, which locates
+the ligand's role at the HEAD-GROUP and in SOLUTION (selective cation solvation, Lewis-base
+matching, cation binding/release), not in tail diffusion.
+
+## The scientific conclusion for the team
+The "wavy ligands as a steric obstacle" picture is WRONG (or at least not rate-limiting). The
+tails are permeable to a neutral atom; the barrier to a Pb2+ is the cost of stripping its
+polar solvation to cross the low-dielectric shell, plus the head-group ligand-exchange
+chemistry. The tunable knob is therefore the DIELECTRIC / solvation / ligand-binding
+environment, NOT chain packing density. This redirects the project.
+
+## How to proceed (recommendation)
+- **Do NOT** invest more compute in converging the neutral-Pb PMF: it polishes a number for
+  the wrong species. The qualitative result is already solid.
+- **The real frontier is the charged physics** (roadmap Track B). Concrete next steps, in
+  order of tractability:
+  1. **Charged-DFT** of Pb2+/Cd2+ desolvation + surface adsorption + the vacancy/interstitial
+     energetics (this needs a DFT workflow -- the real infrastructure investment).
+  2. Evaluate a **charge-aware potential** (e.g. UMA, which takes total charge) for Pb2+ in
+     the shell -- faster than DFT if it validates, but it is unvalidated for periodic charged
+     defects, so gate it behind a DFT spot-check.
+  3. The **head-group / solution chemistry**: Pb-carboxylate binding and the ligand-exchange
+     step, which the literature says gates direction and rate.
+- The ligand-shell structural work (T1) and this steric-permeability result are a complete,
+  publishable unit: "the ligand shell's ground-state structure, and why it is not the steric
+  bottleneck for cation exchange."
