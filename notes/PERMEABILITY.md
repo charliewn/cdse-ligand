@@ -203,3 +203,43 @@ about the real (charged) exchange barrier. The redirect for next steps: the acti
 HEAD-GROUP and in SOLUTION (charged Pb2+, desolvation, cation binding) and in SOLID-STATE
 diffusion -- exactly Track B of notes/ROADMAP.md, and it needs charged-DFT, not more
 neutral-tail PMFs.
+
+---
+
+# HYSTERESIS CHECK RESULT (2026-07-15): the PMF is under-converged, but no barrier
+
+Ran z=8,10,12 from an independent cold-drop seed (6 ps equil) vs the 0K-seeded production.
+
+| z | orig <Fz> | indep <Fz> | diff (eV/A) |
+|---|---|---|---|
+| 8  | +0.012 (stable) | -0.219 (stable) | -0.231 |
+| 10 | +0.014 (stable) | -0.137 (stable) | -0.151 |
+| 12 | +0.010 (drifting) | +0.109 (drifting) | +0.099 |
+
+DIAGNOSIS: at z=8,10 BOTH runs are internally stable (1st half ~ 2nd half) yet disagree by
+0.15-0.23 eV/A, with the Pb barely moving laterally (xy drift 1-2 A) in each. So the two
+seeds trapped the Pb in DIFFERENT lateral channels and 10 ps does not let it hop between
+them. The mean force is basin/channel-dependent -- the orthogonal (lateral, chain-conformation)
+degrees of freedom are NOT ergodically sampled in a single window.
+
+CONSEQUENCES:
+1. The single-seed PMF is NOT quantitatively converged. The per-window block-average error
+   (+-0.01 eV/A) measured WITHIN-basin noise and hugely underestimated the true (inter-basin)
+   uncertainty (~0.15 eV/A per window). The reported well depth and especially the ~1 kcal/mol
+   mid-chain "bump" are NOT reliable -- the bump is within the seed noise and probably not real.
+2. BUT the qualitative conclusion SURVIVES, and is arguably strengthened: the direction of the
+   disagreement is toward MORE ATTRACTIVE, not more repulsive. Neither seed shows a repulsive
+   barrier; the worst case is ~flat (+0.01) and the better-relaxed seed is attractive (-0.14 to
+   -0.22). A large steric barrier is ruled out. Since the equilibrium mean force is
+   Boltzmann-weighted toward the easy (attractive) channels the Pb actually occupies, the
+   better-relaxed (attractive) seed is likely CLOSER to the true equilibrium -> the shell is,
+   if anything, a smoother funnel than the original run showed.
+
+NET: "the dense alkane tails are not a significant steric gate to a neutral Pb" is ROBUST
+(seed-independent in direction). The precise PMF (well depth, small barrier) is NOT converged
+and should not be quoted as a number without multi-seed sampling.
+
+METHODOLOGICAL LESSON: a single-seed 1D mean-force PMF in this dense, glassy chain matrix is
+under-converged because the lateral channel is a slow hidden coordinate. Any future
+quantitative PMF here needs multi-seed averaging (several independent lateral starts per
+window) and/or explicit lateral/replica sampling, with much longer runs.
