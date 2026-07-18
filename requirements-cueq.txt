@@ -1,0 +1,4 @@
+cuequivariance==0.6.0
+cuequivariance-ops-cu12==0.6.0
+cuequivariance-ops-torch-cu12==0.6.0
+cuequivariance-torch==0.6.0

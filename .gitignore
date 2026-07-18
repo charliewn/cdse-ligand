@@ -21,3 +21,4 @@ export/traj/
 logs/*.out
 slurm-*.out
 .ipynb_checkpoints/
+runs/DONE

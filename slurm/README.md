@@ -82,6 +82,14 @@ module load python/conda          # whatever your cluster calls it
 ./slurm/install.sh                # or: ./slurm/install.sh cu126  if the cluster has newer CUDA
 ```
 
+**⚠️ If `module load python/conda` sets `PYTHONPATH`** (check with `echo $PYTHONPATH`): it points
+at the shared admin conda, and an un-isolated env will try to uninstall read-only admin
+packages and fail. `install.sh` unsets it internally, but confirm your env is clean after:
+```bash
+./env/bin/python -c "import sys; print([p for p in sys.path if 'Software' in p or '/extra/' in p])"
+# must print []   -- if not, add `unset PYTHONPATH` to ~/.bashrc AFTER the module load
+```
+
 **Delete the `charlie-mace` env you already made** — it is Python 3.10, and our pinned
 `numpy==2.4.6` requires ≥3.11 and will refuse to install:
 ```bash
@@ -208,5 +216,9 @@ Then follow `export/VIEWING.md` for OVITO and VESTA.
 | `torch.cuda.is_available() == False` inside a job | you submitted without `--gres`. Use `./slurm/submit.sh`, not bare `sbatch`. |
 | `CUDA out of memory` | the GPU is smaller than the reference A100-40GB. Lower `NX` in cluster.env (8 → 6) and resubmit. |
 | `is_fx_symbolic_tracing` AttributeError | `cuequivariance` got upgraded past 0.6. `pip install cuequivariance==0.6.0 cuequivariance-torch==0.6.0 cuequivariance-ops-torch-cu12==0.6.0` |
+| `ResolutionImpossible` / `nvidia-cublas-cu12 ... conflicting dependencies` during install | You ran `pip install -r requirements.txt` in one shot. Don't — torch pins cublas 12.4.5.8 but cuequivariance needs ≥12.5. Use **`./slurm/install.sh`**, which installs in 3 steps (torch, then `requirements-core.txt`, then `requirements-cueq.txt`) so cuequivariance upgrades cublas in its own transaction. |
+| `pip check` warns torch wants an older `nvidia-cublas-cu12` | **Expected and harmless.** The newer cublas (12.9.2.10) is ABI-compatible and is exactly what produced the reference results. Not an error. |
+| install dies with `Permission denied: 'top_level.txt'` / `Uninstalling wcwidth ... /home/cluster/Software/.../miniconda3/...` | **`PYTHONPATH` points at the shared admin conda** (usually set by `module load python/conda`). pip finds a package there and tries to uninstall a read-only admin file. Fix: `unset PYTHONPATH` (and `export PYTHONNOUSERSITE=1`), rebuild the env. `install.sh` and `_common.sh` now do this automatically, but if you run pip by hand, unset it first. Verify with `./env/bin/python -c "import sys; print([p for p in sys.path if 'Software' in p])"` → must be `[]`. |
+| a job aborts with `FATAL: shared conda site-packages is on sys.path` | The isolation guard in `_common.sh` caught `PYTHONPATH` (or a `.pth`) still dragging in the shared conda. Find what sets it: `grep -rn PYTHONPATH ~/.bashrc ~/.bash_profile`; often it is the `module load` line. Unset it there, or add the unset before your `module load`. |
 | job killed at the time limit | resubmit `02_relax`; it resumes. Or raise `--time` in the .slurm file. |
 | `sbatch: error: Batch job submission failed: Invalid account` | set `ACCOUNT=` in cluster.env from `sacctmgr show assoc user=$USER` |

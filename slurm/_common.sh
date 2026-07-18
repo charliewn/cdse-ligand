@@ -19,5 +19,21 @@ export MKL_NUM_THREADS=${SLURM_CPUS_PER_TASK:-8}
 # NOTE: do NOT set CUDA_VISIBLE_DEVICES. SLURM already pins us to the GPU it allocated;
 # overriding it is the classic way to accidentally grab a teammate's GPU (or none at all).
 
+# Isolate from the module-managed shared conda: `module load python/conda` sets PYTHONPATH
+# to the admin site-packages, which would let our jobs silently import the WRONG (shared)
+# versions of numpy/torch/etc. Unset it so every job uses only ./env.
+unset PYTHONPATH
+export PYTHONNOUSERSITE=1
+
 PY=./env/bin/python
 [ -x "$PY" ] || { echo "FATAL: ./env/bin/python not found. Run slurm/install.sh first."; exit 1; }
+
+# Guard: fail loudly if anything still drags the shared conda onto the path, rather than
+# producing subtly wrong numbers.
+LEAK=$("$PY" -c "import sys; print(';'.join(p for p in sys.path if 'Software' in p or '/extra/' in p))")
+if [ -n "$LEAK" ]; then
+  echo "FATAL: shared conda site-packages is on sys.path despite unsetting PYTHONPATH:"
+  echo "  $LEAK"
+  echo "The env is not isolated. Check ~/.bashrc / the loaded modules for a PYTHONPATH or .pth."
+  exit 1
+fi

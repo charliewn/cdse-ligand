@@ -3,7 +3,7 @@
 #SBATCH --output=logs/relax-%j.out
 #SBATCH --error=logs/relax-%j.out
 #SBATCH --nodes=1 --ntasks=1
-#SBATCH --time=04:00:00
+#SBATCH --time=03:00:00
 source slurm/_common.sh 2>/dev/null || source ../slurm/_common.sh
 # 12 independent starts, sequentially, on ONE GPU (~4.5 h on an A100).
 #

@@ -3,7 +3,7 @@
 #SBATCH --output=logs/anneal-%j.out
 #SBATCH --error=logs/anneal-%j.out
 #SBATCH --nodes=1 --ntasks=1
-#SBATCH --time=08:00:00
+#SBATCH --time=05:00:00
 source slurm/_common.sh 2>/dev/null || source ../slurm/_common.sh
 BEST=$($PY -c "
 import json; r=json.load(open('runs/relax/summary.json'))
